@@ -1,2 +1,18 @@
-env
+# Variáveis de ambiente e segredos
 .env
+.env.*
+!.env.example
+
+# Ambientes virtuais
+env/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
