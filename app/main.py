@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI
-from app.routes import medicoes
+
+from app.routes import medicoes, alertas
 
 app = FastAPI(
     title="Sistema de Monitoramento",
@@ -9,6 +10,7 @@ app = FastAPI(
 )
 
 app.include_router(medicoes.router)
+app.include_router(alertas.router)
 
 
 @app.get("/")
@@ -21,7 +23,4 @@ def inicio():
 
 @app.get("/status")
 def status():
-    return {
-        "status": "online"
-    }
-
+    return {"status": "online"}

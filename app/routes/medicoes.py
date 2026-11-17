@@ -1,10 +1,11 @@
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.models.medicao import Medicao
 from app.schemas.medicao import MedicaoCreate, MedicaoResponse
-
+from app.services.alerta_service import verificar_alertas
 
 router = APIRouter(prefix="/medicoes", tags=["Medições"])
 
@@ -21,6 +22,10 @@ def criar_medicao(
     )
 
     db.add(nova_medicao)
+    db.flush()
+
+    verificar_alertas(nova_medicao, db)
+
     db.commit()
     db.refresh(nova_medicao)
 
@@ -34,3 +39,4 @@ def listar_medicoes(db: Session = Depends(get_db)):
         .order_by(Medicao.registrado_em.desc())
         .all()
     )
+

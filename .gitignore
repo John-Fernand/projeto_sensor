@@ -1,3 +1,4 @@
+
 # Variáveis de ambiente e segredos
 .env
 .env.*
@@ -11,8 +12,21 @@ venv/
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 
-# Ferramentas
+# Ferramentas e testes
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDEs e editores
+.idea/
