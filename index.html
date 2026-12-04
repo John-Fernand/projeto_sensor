@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COW TECH | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐄</span>
+            <div>
+                <h2>COW TECH</h2>
+                <p>Monitoramento inteligente</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="active">▦ Dashboard</a>
+            <a href="relatorios.html">▤ Relatórios</a>
+            <a href="vacas.html">🐄 Vacas</a>
+            <a href="sensores.html">⌁ Sensores</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>Sistema operacional</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Acompanhe as condições ambientais do seu rebanho.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">CT</div>
+                <div>
+                    <strong>COW TECH</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Olá! Bem-vindo ao COW TECH.</h2>
+                <p>Confira os indicadores ambientais e a situação atual do seu rebanho.</p>
+            </div>
+            <div class="date" id="current-date"></div>
+        </section>
+
+        <section class="section-heading">
+            <h2>Visão geral</h2>
+            <span>Indicadores principais</span>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Vacas monitoradas</span>
+                    <span class="card-icon">🐄</span>
+                </div>
+                <h3>25</h3>
+                <p class="card-description">Animais cadastrados</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Temperatura</span>
+                    <span class="card-icon">🌡️</span>
+                </div>
+                <h3>28,5 <small>°C</small></h3>
+                <p class="card-description">Temperatura ambiente</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Umidade</span>
+                    <span class="card-icon">💧</span>
+                </div>
+                <h3>68 <small>%</small></h3>
+                <p class="card-description">Umidade relativa do ar</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Índice ITU</span>
+                    <span class="card-icon">📊</span>
+                </div>
+                <h3>77,2</h3>
+                <p class="card-description warning-text">Atenção ao conforto térmico</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Monitoramento ambiental</h2>
+                        <p>Variação de temperatura</p>
+                    </div>
+                    <span class="live-status">
+                        <span class="status-dot"></span>
+                        Dados demonstrativos
+                    </span>
+                </div>
+
+                <div class="chart">
+                    <div class="chart-labels">
+                        <span>35°</span>
+                        <span>30°</span>
+                        <span>25°</span>
+                        <span>20°</span>
+                        <span>15°</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+                            <polyline
+                                points="0,145 75,125 150,140 225,90 300,105 375,65 450,85 525,45 600,60"
+                                class="temperature-line"/>
+                        </svg>
+
+                        <div class="chart-hours">
+                            <span>08h</span>
+                            <span>09h</span>
+                            <span>10h</span>
+                            <span>11h</span>
+                            <span>12h</span>
+                            <span>13h</span>
+                            <span>14h</span>
+                            <span>15h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-legend">
+                    <span><i class="legend-temperature"></i> Temperatura</span>
+                </div>
+            </div>
+
+            <div class="panel itu-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Conforto térmico</h2>
+                        <p>Índice de temperatura e umidade</p>
+                    </div>
+                </div>
+
+                <div class="gauge">
+                    <div class="gauge-inner">
+                        <strong>77,2</strong>
+                        <span>Índice ITU</span>
+                    </div>
+                </div>
+
+                <div class="itu-status">
+                    <span class="status-dot warning"></span>
+                    <strong>Atenção</strong>
+                </div>
+
+                <p class="itu-description">
+                    As condições ambientais podem causar desconforto térmico nos animais.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid bottom-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Alertas do ambiente</h2>
+                        <p>Condições que precisam de atenção</p>
+                    </div>
+                    <span class="alert-count">2 alertas</span>
+                </div>
+
+                <div class="alert-item">
+                    <div class="alert-icon temperature-alert">🌡️</div>
+                    <div>
+                        <strong>Temperatura elevada</strong>
+                        <p>A temperatura está acima do nível ideal.</p>
+                    </div>
+                    <span class="alert-label">Atenção</span>
+                </div>
+
+                <div class="alert-item">
+                    <div class="alert-icon humidity-alert">💧</div>
+                    <div>
+                        <strong>Umidade do ambiente</strong>
+                        <p>Monitore a umidade para evitar desconforto.</p>
+                    </div>
+                    <span class="alert-label">Atenção</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Situação dos sensores</h2>
+                        <p>Estado dos dispositivos</p>
+                    </div>
+                </div>
+
+                <div class="sensor-item">
+                    <div class="sensor-icon">🌡️</div>
+                    <div>
+                        <strong>Sensor de temperatura</strong>
+                        <p>DHT22</p>
+                    </div>
+                    <span class="sensor-status">Ativo</span>
+                </div>
+
+                <div class="sensor-item">
+                    <div class="sensor-icon">💧</div>
+                    <div>
+                        <strong>Sensor de umidade</strong>
+                        <p>DHT22</p>
+                    </div>
+                    <span class="sensor-status">Ativo</span>
+                </div>
+
+                <div class="sensor-footer">
+                    <span class="status-dot"></span>
+                    ESP32 conectado (demonstração)
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 COW TECH — Monitoramento inteligente para bovinos.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const data = new Date();
+
+        document.getElementById("current-date").textContent =
+            data.toLocaleDateString("pt-BR", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+    </script>
+
+</body>
+</html>

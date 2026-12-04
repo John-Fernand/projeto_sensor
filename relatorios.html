@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COW TECH | Relatórios</title>
+    <link rel="stylesheet" href="relatorios.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐄</span>
+            <div>
+                <h2>COW TECH</h2>
+                <p>Monitoramento inteligente</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">▦ Dashboard</a>
+            <a href="relatorios.html" class="active">▤ Relatórios</a>
+            <a href="vacas.html">🐄 Vacas</a>
+            <a href="sensores.html">⌁ Sensores</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span>Sistema operacional</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Relatórios</h1>
+                <p>Consulte os dados e acompanhe o histórico ambiental.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">CT</div>
+                <div>
+                    <strong>COW TECH</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>Central de relatórios</h2>
+                <p>Visualize os registros de temperatura, umidade e conforto térmico do ambiente.</p>
+            </div>
+
+            <button class="btn-primary" onclick="window.print()">
+                🖨 Imprimir relatório
+            </button>
+        </section>
+
+        <section class="filter-panel">
+            <div class="filter-title">
+                <h3>Filtrar informações</h3>
+                <span>Selecione o período desejado</span>
+            </div>
+
+            <div class="filter-fields">
+                <div class="field">
+                    <label for="periodo">Período</label>
+                    <select id="periodo">
+                        <option value="hoje">Hoje</option>
+                        <option value="7">Últimos 7 dias</option>
+                        <option value="30" selected>Últimos 30 dias</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="tipo">Tipo de informação</label>
+                    <select id="tipo">
+                        <option value="todos">Todos os indicadores</option>
+                        <option value="temperatura">Temperatura</option>
+                        <option value="umidade">Umidade</option>
+                        <option value="itu">Índice ITU</option>
+                    </select>
+                </div>
+
+                <button class="btn-filter" onclick="aplicarFiltros()">
+                    Aplicar filtros
+                </button>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <h2>Resumo do período</h2>
+            <span id="periodo-texto">Últimos 30 dias</span>
+        </section>
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span>Temperatura média</span>
+                    <span class="summary-icon orange">🌡️</span>
+                </div>
+                <h3 id="media-temperatura">27,8 °C</h3>
+                <p>Temperatura registrada</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span>Umidade média</span>
+                    <span class="summary-icon blue">💧</span>
+                </div>
+                <h3 id="media-umidade">65%</h3>
+                <p>Umidade relativa do ar</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span>Índice ITU médio</span>
+                    <span class="summary-icon green">📊</span>
+                </div>
+                <h3 id="media-itu">75,4</h3>
+                <p>Índice de conforto térmico</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span>Alertas registrados</span>
+                    <span class="summary-icon red">⚠️</span>
+                </div>
+                <h3 id="total-alertas">12</h3>
+                <p>Ocorrências no período</p>
+            </div>
+
+        </section>
+
+        <section class="report-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Histórico de temperatura</h3>
+                        <p>Variação ao longo dos últimos dias</p>
+                    </div>
+                    <span class="chart-unit">°C</span>
+                </div>
+
+                <div class="simple-chart">
+                    <div class="chart-y-labels">
+                        <span>35°</span>
+                        <span>30°</span>
+                        <span>25°</span>
+                        <span>20°</span>
+                        <span>15°</span>
+                    </div>
+
+                    <div class="chart-content">
+                        <div class="chart-grid">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+                            <polyline
+                                points="0,130 75,110 150,120 225,80 300,95 375,60 450,85 525,45 600,70"
+                                class="temperature-line"/>
+                        </svg>
+
+                        <div class="chart-x-labels">
+                            <span>01</span>
+                            <span>05</span>
+                            <span>10</span>
+                            <span>15</span>
+                            <span>20</span>
+                            <span>25</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Histórico de umidade</h3>
+                        <p>Variação da umidade relativa</p>
+                    </div>
+                    <span class="chart-unit">%</span>
+                </div>
+
+                <div class="simple-chart">
+                    <div class="chart-y-labels">
+                        <span>100%</span>
+                        <span>80%</span>
+                        <span>60%</span>
+                        <span>40%</span>
+                        <span>20%</span>
+                    </div>
+
+                    <div class="chart-content">
+                        <div class="chart-grid">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+                            <polyline
+                                points="0,80 75,95 150,65 225,110 300,90 375,115 450,75 525,100 600,85"
+                                class="humidity-line"/>
+                        </svg>
+
+                        <div class="chart-x-labels">
+                            <span>01</span>
+                            <span>05</span>
+                            <span>10</span>
+                            <span>15</span>
+                            <span>20</span>
+                            <span>25</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel history-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Registros recentes</h3>
+                    <p>Últimas medições realizadas pelo sistema</p>
+                </div>
+                <span class="record-count">6 registros</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Temperatura</th>
+                            <th>Umidade</th>
+                            <th>ITU</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>15:00</td>
+                            <td>28,5 °C</td>
+                            <td>68%</td>
+                            <td>77,2</td>
+                            <td><span class="tag warning">Atenção</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>14:00</td>
+                            <td>27,9 °C</td>
+                            <td>66%</td>
+                            <td>76,4</td>
+                            <td><span class="tag warning">Atenção</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>13:00</td>
+                            <td>26,8 °C</td>
+                            <td>65%</td>
+                            <td>74,9</td>
+                            <td><span class="tag normal">Normal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>12:00</td>
+                            <td>25,7 °C</td>
+                            <td>63%</td>
+                            <td>73,1</td>
+                            <td><span class="tag normal">Normal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>11:00</td>
+                            <td>24,9 °C</td>
+                            <td>61%</td>
+                            <td>71,8</td>
+                            <td><span class="tag normal">Normal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>10:00</td>
+                            <td>23,8 °C</td>
+                            <td>60%</td>
+                            <td>70,2</td>
+                            <td><span class="tag normal">Normal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel alerts-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Ocorrências do período</h3>
+                    <p>Alertas identificados durante o monitoramento</p>
+                </div>
+            </div>
+
+            <div class="occurrence">
+                <div class="occurrence-icon">🌡️</div>
+                <div class="occurrence-info">
+                    <strong>Temperatura acima do nível de atenção</strong>
+                    <p>Temperatura registrada em 28,5 °C.</p>
+                </div>
+                <span>15:00</span>
+            </div>
+
+            <div class="occurrence">
+                <div class="occurrence-icon">📊</div>
+                <div class="occurrence-info">
+                    <strong>Índice ITU elevado</strong>
+                    <p>Índice registrado em 77,2.</p>
+                </div>
+                <span>14:00</span>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 COW TECH — Monitoramento inteligente para bovinos.</p>
+            <p>Relatório demonstrativo. Dados ainda não conectados aos sensores.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function aplicarFiltros() {
+            const periodo = document.getElementById("periodo").value;
+            const tipo = document.getElementById("tipo").value;
+
+            const nomes = {
+                hoje: "Hoje",
+                7: "Últimos 7 dias",
+                30: "Últimos 30 dias"
+            };
+
+            document.getElementById("periodo-texto").textContent = nomes[periodo];
+
+            alert(
+                "Filtro selecionado: " + nomes[periodo] +
+                "\nIndicador: " + tipo +
+                "\n\nOs dados são demonstrativos. A filtragem real será implementada quando os registros estiverem conectados ao sistema."
+            );
+        }
+    </script>
+
+</body>
+</html>

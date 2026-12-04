@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COW TECH | Vacas</title>
+    <link rel="stylesheet" href="vacas.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐄</span>
+            <div>
+                <h2>COW TECH</h2>
+                <p>Monitoramento inteligente</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">▦ Dashboard</a>
+            <a href="relatorios.html">▤ Relatórios</a>
+            <a href="vacas.html" class="active">🐄 Vacas</a>
+            <a href="sensores.html">⌁ Sensores</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span>Sistema operacional</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Vacas</h1>
+                <p>Gerencie os animais cadastrados no sistema.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">CT</div>
+                <div>
+                    <strong>COW TECH</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>Gerenciamento do rebanho</h2>
+                <p>Consulte, cadastre e acompanhe as informações dos animais.</p>
+            </div>
+
+            <button class="btn-primary" onclick="abrirModal()">
+                + Cadastrar vaca
+            </button>
+        </section>
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <div class="summary-icon">🐄</div>
+                <div>
+                    <p>Total de animais</p>
+                    <h3 id="total-vacas">25</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green-icon">✓</div>
+                <div>
+                    <p>Monitoramento ativo</p>
+                    <h3 id="total-ativos">22</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange-icon">⚠</div>
+                <div>
+                    <p>Em observação</p>
+                    <h3 id="total-observacao">3</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="animals-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Animais cadastrados</h2>
+                    <p>Lista de identificação e situação do rebanho.</p>
+                </div>
+            </div>
+
+            <div class="search-filters">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="busca"
+                        placeholder="Buscar por identificação..."
+                        oninput="filtrarVacas()">
+                </div>
+
+                <select id="filtro-status" onchange="filtrarVacas()">
+                    <option value="todos">Todas as situações</option>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Observação">Em observação</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Identificação</th>
+                            <th>Raça</th>
+                            <th>Idade</th>
+                            <th>Monitoramento</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-vacas">
+
+                        <tr data-status="Ativo">
+                            <td><strong>#001</strong></td>
+                            <td>Holandesa</td>
+                            <td>4 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status normal">Normal</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('001', 'Holandesa', '4 anos', 'Ativo', 'Normal')">Ver</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Ativo">
+                            <td><strong>#002</strong></td>
+                            <td>Jersey</td>
+                            <td>3 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status normal">Normal</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('002', 'Jersey', '3 anos', 'Ativo', 'Normal')">Ver</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Observação">
+                            <td><strong>#003</strong></td>
+                            <td>Holandesa</td>
+                            <td>5 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status atencao">Atenção</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('003', 'Holandesa', '5 anos', 'Ativo', 'Atenção')">Ver</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Ativo">
+                            <td><strong>#004</strong></td>
+                            <td>Girolando</td>
+                            <td>2 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status normal">Normal</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('004', 'Girolando', '2 anos', 'Ativo', 'Normal')">Ver</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Observação">
+                            <td><strong>#005</strong></td>
+                            <td>Holandesa</td>
+                            <td>6 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status atencao">Atenção</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('005', 'Holandesa', '6 anos', 'Ativo', 'Atenção')">Ver</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Ativo">
+                            <td><strong>#006</strong></td>
+                            <td>Jersey</td>
+                            <td>3 anos</td>
+                            <td><span class="monitoramento ativo">Ativo</span></td>
+                            <td><span class="status normal">Normal</span></td>
+                            <td>
+                                <button class="action-btn" onclick="visualizarVaca('006', 'Jersey', '3 anos', 'Ativo', 'Normal')">Ver</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <p class="empty-message" id="sem-resultados" hidden>
+                    Nenhum animal encontrado.
+                </p>
+            </div>
+
+            <div class="table-footer">
+                <span id="quantidade-exibida">Exibindo 6 animais demonstrativos</span>
+                <span>Dados ilustrativos</span>
+            </div>
+
+        </section>
+
+        <!-- MODAL DE CADASTRO -->
+
+        <div class="modal-overlay" id="modal-cadastro">
+            <div class="modal">
+
+                <div class="modal-header">
+                    <div>
+                        <h2>Cadastrar animal</h2>
+                        <p>Preencha as informações da vaca.</p>
+                    </div>
+                    <button class="close-btn" onclick="fecharModal()">×</button>
+                </div>
+
+                <form id="form-vaca">
+
+                    <div class="form-group">
+                        <label for="identificacao">Identificação</label>
+                        <input type="text" id="identificacao" placeholder="Ex.: 007" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="raca">Raça</label>
+                            <select id="raca" required>
+                                <option value="">Selecione a raça</option>
+                                <option value="Holandesa">Holandesa</option>
+                                <option value="Jersey">Jersey</option>
+                                <option value="Girolando">Girolando</option>
+                                <option value="Gir">Gir</option>
+                                <option value="Pardo-Suíça">Pardo-Suíça</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idade">Idade</label>
+                            <input type="number" id="idade" placeholder="Idade em anos" min="0" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="situacao">Situação do animal</label>
+                        <select id="situacao" required>
+                            <option value="Normal">Normal</option>
+                            <option value="Atenção">Atenção</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="fecharModal()">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Salvar animal
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL DE VISUALIZAÇÃO -->
+
+        <div class="modal-overlay" id="modal-visualizacao">
+            <div class="modal">
+                <div class="modal-header">
+                    <div>
+                        <h2>Informações do animal</h2>
+                        <p>Detalhes do cadastro selecionado.</p>
+                    </div>
+                    <button class="close-btn" onclick="fecharVisualizacao()">×</button>
+                </div>
+
+                <div class="animal-details">
+                    <div class="animal-avatar">🐄</div>
+
+                    <h3 id="detalhe-identificacao">#000</h3>
+
+                    <div class="detail-grid">
+                        <div>
+                            <span>Raça</span>
+                            <strong id="detalhe-raca">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Idade</span>
+                            <strong id="detalhe-idade">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Monitoramento</span>
+                            <strong id="detalhe-monitoramento">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Situação</span>
+                            <strong id="detalhe-situacao">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="fecharVisualizacao()">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 COW TECH — Monitoramento inteligente para bovinos.</p>
+            <p>Dados demonstrativos, ainda não integrados ao ESP32.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function abrirModal() {
+            document.getElementById("modal-cadastro").classList.add("show");
+        }
+
+        function fecharModal() {
+            document.getElementById("modal-cadastro").classList.remove("show");
+            document.getElementById("form-vaca").reset();
+        }
+
+        function fecharVisualizacao() {
+            document.getElementById("modal-visualizacao").classList.remove("show");
+        }
+
+        function visualizarVaca(id, raca, idade, monitoramento, situacao) {
+            document.getElementById("detalhe-identificacao").textContent = "#" + id;
+            document.getElementById("detalhe-raca").textContent = raca;
+            document.getElementById("detalhe-idade").textContent = idade;
+            document.getElementById("detalhe-monitoramento").textContent = monitoramento;
+            document.getElementById("detalhe-situacao").textContent = situacao;
+
+            document.getElementById("modal-visualizacao").classList.add("show");
+        }
+
+        function filtrarVacas() {
+            const busca = document.getElementById("busca").value.toLowerCase();
+            const filtro = document.getElementById("filtro-status").value;
+            const linhas = document.querySelectorAll("#lista-vacas tr");
+
+            let quantidade = 0;
+
+            linhas.forEach(function(linha) {
+                const identificacao = linha.cells[0].textContent.toLowerCase();
+                const status = linha.getAttribute("data-status");
+
+                const correspondeBusca = identificacao.includes(busca);
+                const correspondeStatus = filtro === "todos" || status === filtro;
+
+                if (correspondeBusca && correspondeStatus) {
+                    linha.style.display = "";
+                    quantidade++;
+                } else {
+                    linha.style.display = "none";
+                }
+            });
+
+            document.getElementById("sem-resultados").hidden = quantidade > 0;
+
+            document.getElementById("quantidade-exibida").textContent =
+                "Exibindo " + quantidade + " animais";
+        }
+
+        document.getElementById("form-vaca").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const identificacao = document.getElementById("identificacao").value.trim();
+            const raca = document.getElementById("raca").value;
+            const idade = document.getElementById("idade").value;
+            const situacao = document.getElementById("situacao").value;
+
+            if (!identificacao || !raca || !idade) {
+                alert("Preencha todos os campos.");
+                return;
+            }
+
+            const lista = document.getElementById("lista-vacas");
+
+            const existe = Array.from(lista.querySelectorAll("tr")).some(function(linha) {
+                return linha.cells[0].textContent.trim() === "#" + identificacao;
+            });
+
+            if (existe) {
+                alert("Já existe um animal com essa identificação.");
+                return;
+            }
+
+            const linha = document.createElement("tr");
+            linha.setAttribute(
+                "data-status",
+                situacao === "Normal" ? "Ativo" : "Observação"
+            );
+
+            const monitoramento = "Ativo";
+            const classeSituacao = situacao === "Normal" ? "normal" : "atencao";
+
+            linha.innerHTML = `
+                <td><strong>#${identificacao}</strong></td>
+                <td>${raca}</td>
+                <td>${idade} anos</td>
+                <td><span class="monitoramento ativo">${monitoramento}</span></td>
+                <td><span class="status ${classeSituacao}">${situacao}</span></td>
+                <td>
+                    <button class="action-btn">Ver</button>
+                </td>
+            `;
+
+            linha.querySelector(".action-btn").addEventListener("click", function() {
+                visualizarVaca(
+                    identificacao,
+                    raca,
+                    idade + " anos",
+                    monitoramento,
+                    situacao
+                );
+            });
+
+            lista.appendChild(linha);
+
+            atualizarResumo();
+            filtrarVacas();
+            fecharModal();
+        });
+
+        function atualizarResumo() {
+            const linhas = document.querySelectorAll("#lista-vacas tr");
+
+            let ativos = 0;
+            let observacao = 0;
+
+            linhas.forEach(function(linha) {
+                if (linha.getAttribute("data-status") === "Ativo") {
+                    ativos++;
+                } else {
+                    observacao++;
+                }
+            });
+
+            document.getElementById("total-vacas").textContent = linhas.length;
+            document.getElementById("total-ativos").textContent = ativos;
+            document.getElementById("total-observacao").textContent = observacao;
+        }
+
+        document.getElementById("modal-cadastro").addEventListener("click", function(event) {
+            if (event.target === this) {
+                fecharModal();
+            }
+        });
+
+        document.getElementById("modal-visualizacao").addEventListener("click", function(event) {
+            if (event.target === this) {
+                fecharVisualizacao();
+            }
+        });
+    </script>
+
+</body>
+</html>

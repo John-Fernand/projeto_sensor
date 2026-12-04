@@ -1,0 +1,623 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f3;
+    color: #26352b;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #183d2b;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 35px;
+}
+
+.logo-icon {
+    font-size: 32px;
+}
+
+.logo h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    font-size: 10px;
+    color: #b7c9bd;
+    margin-top: 4px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.menu a {
+    color: #d5e1d9;
+    text-decoration: none;
+    padding: 14px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #2c6043;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 8px;
+    border-top: 1px solid #42614d;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #c5d5ca;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #43c77a;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    color: #203b2a;
+}
+
+.topbar p {
+    color: #829087;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dce9df;
+    color: #24583a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.user-info strong,
+.user-info small {
+    display: block;
+}
+
+.user-info strong {
+    font-size: 12px;
+}
+
+.user-info small {
+    color: #89958d;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* BOAS-VINDAS */
+
+.welcome {
+    background: #e5eee6;
+    border-radius: 12px;
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 18px;
+    color: #244b32;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #718078;
+    margin-top: 7px;
+}
+
+.date {
+    font-size: 12px;
+    color: #54715d;
+    text-transform: capitalize;
+}
+
+/* TÍTULOS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading span {
+    color: #89958d;
+    font-size: 12px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 11px;
+    padding: 19px;
+    border: 1px solid #e8ece8;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #78857c;
+    font-size: 12px;
+}
+
+.card-icon {
+    font-size: 22px;
+}
+
+.card h3 {
+    font-size: 27px;
+    color: #234b32;
+    margin-top: 20px;
+}
+
+.card h3 small {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.card-description {
+    font-size: 11px;
+    color: #9aa49d;
+    margin-top: 7px;
+}
+
+.warning-text {
+    color: #c38a37;
+}
+
+/* PAINÉIS */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e8ece8;
+    border-radius: 11px;
+    padding: 21px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.panel-header h2 {
+    font-size: 15px;
+    color: #294332;
+}
+
+.panel-header p {
+    font-size: 11px;
+    color: #929d95;
+    margin-top: 5px;
+}
+
+.live-status {
+    font-size: 10px;
+    color: #849188;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* GRÁFICO */
+
+.chart {
+    height: 220px;
+    display: flex;
+    gap: 12px;
+}
+
+.chart-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #9ba69e;
+    font-size: 10px;
+    padding-bottom: 20px;
+}
+
+.chart-area {
+    position: relative;
+    flex: 1;
+    height: 100%;
+}
+
+.chart-lines {
+    position: absolute;
+    inset: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.chart-lines span {
+    width: 100%;
+    border-top: 1px dashed #e5eae5;
+}
+
+.chart svg {
+    width: 100%;
+    height: 190px;
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.chart polyline {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.temperature-line {
+    stroke: #d98b43;
+}
+
+.humidity-line {
+    stroke: #5598bd;
+}
+
+.chart-hours {
+    display: flex;
+    justify-content: space-between;
+    color: #9ba69e;
+    font-size: 10px;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 22px;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #7e8b82;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-temperature {
+    background: #d98b43;
+}
+
+.legend-humidity {
+    background: #5598bd;
+}
+
+/* INDICADOR ITU */
+
+.itu-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.gauge {
+    width: 190px;
+    height: 100px;
+    margin: 10px auto 15px;
+    border-radius: 110px 110px 0 0;
+    background: conic-gradient(
+        from 270deg at 50% 100%,
+        #57a879 0deg 65deg,
+        #e8b75c 65deg 145deg,
+        #e2e9e3 145deg 180deg
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-inner {
+    position: absolute;
+    width: 150px;
+    height: 75px;
+    background: white;
+    border-radius: 100px 100px 0 0;
+    bottom: 0;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.gauge-inner strong {
+    font-size: 25px;
+    color: #294b35;
+}
+
+.gauge-inner span {
+    color: #929d95;
+    font-size: 10px;
+}
+
+.itu-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #c18a39;
+    font-size: 13px;
+}
+
+.status-dot.warning {
+    background: #e0a344;
+}
+
+.itu-description {
+    text-align: center;
+    color: #89958d;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 12px auto 0;
+    max-width: 230px;
+}
+
+/* ALERTAS */
+
+.alert-count {
+    background: #fff1dd;
+    color: #bd8432;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.alert-item,
+.sensor-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid #edf0ed;
+}
+
+.alert-icon,
+.sensor-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.temperature-alert {
+    background: #fff1e3;
+}
+
+.humidity-alert {
+    background: #e7f3f8;
+}
+
+.alert-item strong,
+.sensor-item strong {
+    font-size: 12px;
+    color: #405347;
+}
+
+.alert-item p,
+.sensor-item p {
+    font-size: 10px;
+    color: #929d95;
+    margin-top: 5px;
+}
+
+.alert-label {
+    margin-left: auto;
+    background: #fff2df;
+    color: #c18b3c;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+}
+
+/* SENSORES */
+
+.sensor-icon {
+    background: #edf4ee;
+}
+
+.sensor-status {
+    margin-left: auto;
+    color: #39935d;
+    background: #e8f5ec;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.sensor-footer {
+    border-top: 1px solid #edf0ed;
+    padding-top: 15px;
+    margin-top: 8px;
+    font-size: 10px;
+    color: #829087;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    color: #9aa49d;
+    font-size: 10px;
+    padding: 15px 0 5px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .logo {
+        padding-bottom: 15px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card h3 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .user-info {
+        display: none;
+    }
+}

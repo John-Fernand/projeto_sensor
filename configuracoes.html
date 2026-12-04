@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COW TECH | Configurações</title>
+    <link rel="stylesheet" href="configuracoes.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐄</span>
+            <div>
+                <h2>COW TECH</h2>
+                <p>Monitoramento inteligente</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">▦ Dashboard</a>
+            <a href="relatorios.html">▤ Relatórios</a>
+            <a href="vacas.html">🐄 Vacas</a>
+            <a href="sensores.html">⌁ Sensores</a>
+            <a href="configuracoes.html" class="active">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span>Sistema operacional</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Configurações</h1>
+                <p>Personalize os parâmetros de funcionamento do COW TECH.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">CT</div>
+                <div>
+                    <strong>COW TECH</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>Parâmetros do sistema</h2>
+                <p>Defina os limites utilizados no acompanhamento das condições ambientais.</p>
+            </div>
+
+            <span class="config-badge">⚙ Preferências do sistema</span>
+        </section>
+
+        <!-- CONFIGURAÇÕES DE TEMPERATURA -->
+
+        <section class="settings-grid">
+
+            <div class="settings-card">
+                <div class="card-heading">
+                    <div class="setting-icon temperature-icon">🌡️</div>
+                    <div>
+                        <h3>Temperatura</h3>
+                        <p>Limites de temperatura ambiente</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="temp-min">Temperatura mínima (°C)</label>
+                    <input type="number" id="temp-min" value="10" step="0.1">
+                    <small>Valor mínimo de referência.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="temp-max">Temperatura máxima (°C)</label>
+                    <input type="number" id="temp-max" value="25" step="0.1">
+                    <small>Acima deste valor, o sistema poderá emitir um alerta.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="temp-alerta">Temperatura crítica (°C)</label>
+                    <input type="number" id="temp-alerta" value="30" step="0.1">
+                    <small>Limite para identificação de condição crítica.</small>
+                </div>
+            </div>
+
+            <!-- CONFIGURAÇÕES DE UMIDADE -->
+
+            <div class="settings-card">
+                <div class="card-heading">
+                    <div class="setting-icon humidity-icon">💧</div>
+                    <div>
+                        <h3>Umidade</h3>
+                        <p>Limites de umidade relativa do ar</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="umidade-min">Umidade mínima (%)</label>
+                    <input type="number" id="umidade-min" value="40" min="0" max="100">
+                    <small>Valor mínimo de referência.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="umidade-max">Umidade máxima (%)</label>
+                    <input type="number" id="umidade-max" value="70" min="0" max="100">
+                    <small>Acima deste valor, o sistema poderá emitir um alerta.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="umidade-alerta">Umidade crítica (%)</label>
+                    <input type="number" id="umidade-alerta" value="80" min="0" max="100">
+                    <small>Limite para identificação de condição crítica.</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CONFIGURAÇÕES DE ITU -->
+
+        <section class="settings-card itu-card">
+
+            <div class="card-heading">
+                <div class="setting-icon itu-icon">📊</div>
+                <div>
+                    <h3>Índice de Temperatura e Umidade (ITU)</h3>
+                    <p>Parâmetros para acompanhamento do estresse térmico.</p>
+                </div>
+            </div>
+
+            <div class="itu-fields">
+
+                <div class="form-group">
+                    <label for="itu-normal">Faixa de conforto até</label>
+                    <input type="number" id="itu-normal" value="68" step="1">
+                    <small>ITU dentro da faixa de referência.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="itu-atencao">Início de atenção</label>
+                    <input type="number" id="itu-atencao" value="72" step="1">
+                    <small>Valor a partir do qual o sistema sinaliza atenção.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="itu-critico">Nível crítico</label>
+                    <input type="number" id="itu-critico" value="78" step="1">
+                    <small>Valor para sinalização de condição crítica.</small>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <span>ⓘ</span>
+                <p>
+                    Os limites são parâmetros demonstrativos. Os valores adequados
+                    devem ser definidos conforme a metodologia adotada no projeto
+                    e as condições dos animais monitorados.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- INTERVALO DE LEITURA -->
+
+        <section class="settings-card">
+
+            <div class="card-heading">
+                <div class="setting-icon sensor-icon">⌁</div>
+                <div>
+                    <h3>Leitura dos sensores</h3>
+                    <p>Defina a frequência de coleta das informações.</p>
+                </div>
+            </div>
+
+            <div class="form-group interval-group">
+                <label for="intervalo">Intervalo entre leituras</label>
+
+                <select id="intervalo">
+                    <option value="5">A cada 5 segundos</option>
+                    <option value="10">A cada 10 segundos</option>
+                    <option value="30" selected>A cada 30 segundos</option>
+                    <option value="60">A cada 1 minuto</option>
+                    <option value="300">A cada 5 minutos</option>
+                    <option value="600">A cada 10 minutos</option>
+                </select>
+
+                <small>
+                    Define a frequência desejada para a atualização das medições.
+                </small>
+            </div>
+
+        </section>
+
+        <!-- ALERTAS -->
+
+        <section class="settings-card">
+
+            <div class="card-heading">
+                <div class="setting-icon alert-icon">🔔</div>
+                <div>
+                    <h3>Notificações e alertas</h3>
+                    <p>Escolha quais condições devem ser sinalizadas pelo sistema.</p>
+                </div>
+            </div>
+
+            <div class="alert-options">
+
+                <label class="alert-option">
+                    <div>
+                        <strong>Alerta de temperatura</strong>
+                        <p>Notificar quando a temperatura ultrapassar os limites.</p>
+                    </div>
+                    <input type="checkbox" id="alerta-temperatura" checked>
+                    <span class="toggle"></span>
+                </label>
+
+                <label class="alert-option">
+                    <div>
+                        <strong>Alerta de umidade</strong>
+                        <p>Notificar quando a umidade estiver fora da faixa configurada.</p>
+                    </div>
+                    <input type="checkbox" id="alerta-umidade" checked>
+                    <span class="toggle"></span>
+                </label>
+
+                <label class="alert-option">
+                    <div>
+                        <strong>Alerta de ITU</strong>
+                        <p>Notificar quando houver indicação de estresse térmico.</p>
+                    </div>
+                    <input type="checkbox" id="alerta-itu" checked>
+                    <span class="toggle"></span>
+                </label>
+
+                <label class="alert-option">
+                    <div>
+                        <strong>Falha de sensor</strong>
+                        <p>Notificar quando um dispositivo deixar de enviar informações.</p>
+                    </div>
+                    <input type="checkbox" id="alerta-sensor" checked>
+                    <span class="toggle"></span>
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- BOTÕES -->
+
+        <section class="save-area">
+            <p id="mensagem-status">As alterações ainda não foram salvas.</p>
+
+            <div class="save-buttons">
+                <button class="btn-reset" onclick="restaurarPadrao()">
+                    Restaurar padrão
+                </button>
+
+                <button class="btn-save" onclick="salvarConfiguracoes()">
+                    Salvar configurações
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 COW TECH — Monitoramento inteligente para bovinos.</p>
+            <p>Configurações demonstrativas, ainda não integradas ao ESP32.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const campos = [
+            "temp-min",
+            "temp-max",
+            "temp-alerta",
+            "umidade-min",
+            "umidade-max",
+            "umidade-alerta",
+            "itu-normal",
+            "itu-atencao",
+            "itu-critico",
+            "intervalo",
+            "alerta-temperatura",
+            "alerta-umidade",
+            "alerta-itu",
+            "alerta-sensor"
+        ];
+
+        const valoresPadrao = {
+            "temp-min": "10",
+            "temp-max": "25",
+            "temp-alerta": "30",
+            "umidade-min": "40",
+            "umidade-max": "70",
+            "umidade-alerta": "80",
+            "itu-normal": "68",
+            "itu-atencao": "72",
+            "itu-critico": "78",
+            "intervalo": "30",
+            "alerta-temperatura": true,
+            "alerta-umidade": true,
+            "alerta-itu": true,
+            "alerta-sensor": true
+        };
+
+        function validarConfiguracoes() {
+            const tempMin = Number(document.getElementById("temp-min").value);
+            const tempMax = Number(document.getElementById("temp-max").value);
+            const tempCritica = Number(document.getElementById("temp-alerta").value);
+
+            const umidadeMin = Number(document.getElementById("umidade-min").value);
+            const umidadeMax = Number(document.getElementById("umidade-max").value);
+            const umidadeCritica = Number(document.getElementById("umidade-alerta").value);
+
+            const ituNormal = Number(document.getElementById("itu-normal").value);
+            const ituAtencao = Number(document.getElementById("itu-atencao").value);
+            const ituCritico = Number(document.getElementById("itu-critico").value);
+
+            const camposNumericos = [
+                tempMin, tempMax, tempCritica,
+                umidadeMin, umidadeMax, umidadeCritica,
+                ituNormal, ituAtencao, ituCritico
+            ];
+
+            if (camposNumericos.some(valor => !Number.isFinite(valor))) {
+                alert("Preencha todos os limites com valores válidos.");
+                return false;
+            }
+
+            if (!(tempMin < tempMax && tempMax < tempCritica)) {
+                alert("A temperatura mínima deve ser menor que a máxima, que deve ser menor que a crítica.");
+                return false;
+            }
+
+            if (
+                umidadeMin < 0 ||
+                umidadeMax > 100 ||
+                umidadeCritica > 100 ||
+                !(umidadeMin < umidadeMax && umidadeMax < umidadeCritica)
+            ) {
+                alert("Verifique os limites de umidade. Use valores entre 0 e 100, em ordem crescente.");
+                return false;
+            }
+
+            if (!(ituNormal < ituAtencao && ituAtencao < ituCritico)) {
+                alert("Os limites de ITU devem estar em ordem crescente.");
+                return false;
+            }
+
+            return true;
+        }
+
+        function salvarConfiguracoes() {
+            if (!validarConfiguracoes()) {
+                return;
+            }
+
+            const configuracoes = {};
+
+            campos.forEach(function(id) {
+                const campo = document.getElementById(id);
+
+                configuracoes[id] = campo.type === "checkbox"
+                    ? campo.checked
+                    : campo.value;
+            });
+
+            localStorage.setItem(
+                "cowTechConfiguracoes",
+                JSON.stringify(configuracoes)
+            );
+
+            document.getElementById("mensagem-status").textContent =
+                "Configurações salvas neste navegador com sucesso.";
+
+            document.getElementById("mensagem-status").classList.add("saved");
+        }
+
+        function carregarConfiguracoes() {
+            const dados = localStorage.getItem("cowTechConfiguracoes");
+
+            if (!dados) {
+                return;
+            }
+
+            const configuracoes = JSON.parse(dados);
+
+            campos.forEach(function(id) {
+                const campo = document.getElementById(id);
+
+                if (configuracoes[id] !== undefined) {
+                    if (campo.type === "checkbox") {
+                        campo.checked = configuracoes[id];
+                    } else {
+                        campo.value = configuracoes[id];
+                    }
+                }
+            });
+
+            document.getElementById("mensagem-status").textContent =
+                "Configurações anteriormente salvas neste navegador.";
+        }
+
+        function restaurarPadrao() {
+            const confirmar = confirm(
+                "Deseja restaurar os valores padrão das configurações?"
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+            campos.forEach(function(id) {
+                const campo = document.getElementById(id);
+
+                if (campo.type === "checkbox") {
+                    campo.checked = valoresPadrao[id];
+                } else {
+                    campo.value = valoresPadrao[id];
+                }
+            });
+
+            localStorage.removeItem("cowTechConfiguracoes");
+
+            document.getElementById("mensagem-status").textContent =
+                "Valores padrão restaurados.";
+
+            document.getElementById("mensagem-status").classList.remove("saved");
+        }
+
+        carregarConfiguracoes();
+    </script>
+
+</body>
+</html>

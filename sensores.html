@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COW TECH | Sensores</title>
+    <link rel="stylesheet" href="sensores.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🐄</span>
+            <div>
+                <h2>COW TECH</h2>
+                <p>Monitoramento inteligente</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">▦ Dashboard</a>
+            <a href="relatorios.html">▤ Relatórios</a>
+            <a href="vacas.html">🐄 Vacas</a>
+            <a href="sensores.html" class="active">⌁ Sensores</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span>Sistema operacional</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Sensores</h1>
+                <p>Monitore os dispositivos e acompanhe as medições ambientais.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">CT</div>
+                <div>
+                    <strong>COW TECH</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>Central de monitoramento</h2>
+                <p>Acompanhe o funcionamento do ESP32 e do sensor DHT22.</p>
+            </div>
+
+            <div class="connection-badge">
+                <span class="status-dot"></span>
+                Conexão demonstrativa
+            </div>
+        </section>
+
+        <!-- RESUMO DOS DISPOSITIVOS -->
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <div class="summary-icon green-icon">⌁</div>
+                <div>
+                    <p>Dispositivos cadastrados</p>
+                    <h3>02</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon blue-icon">📡</div>
+                <div>
+                    <p>Dispositivos ativos</p>
+                    <h3>02</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange-icon">⚠</div>
+                <div>
+                    <p>Falhas identificadas</p>
+                    <h3>00</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LEITURAS ATUAIS -->
+
+        <section class="section-heading">
+            <h2>Leituras ambientais</h2>
+            <span>Valores demonstrativos</span>
+        </section>
+
+        <section class="reading-cards">
+
+            <div class="reading-card temperature-card">
+                <div class="reading-header">
+                    <div>
+                        <span class="reading-label">Temperatura ambiente</span>
+                        <h3>28,5 <small>°C</small></h3>
+                    </div>
+                    <div class="reading-icon">🌡️</div>
+                </div>
+
+                <div class="reading-footer">
+                    <span>Sensor DHT22</span>
+                    <span class="reading-status warning">Atenção</span>
+                </div>
+            </div>
+
+            <div class="reading-card humidity-card">
+                <div class="reading-header">
+                    <div>
+                        <span class="reading-label">Umidade relativa</span>
+                        <h3>68 <small>%</small></h3>
+                    </div>
+                    <div class="reading-icon">💧</div>
+                </div>
+
+                <div class="reading-footer">
+                    <span>Sensor DHT22</span>
+                    <span class="reading-status normal">Normal</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DISPOSITIVOS -->
+
+        <section class="section-heading">
+            <h2>Dispositivos conectados</h2>
+            <span>Informações técnicas</span>
+        </section>
+
+        <section class="device-grid">
+
+            <div class="device-card">
+
+                <div class="device-header">
+                    <div class="device-icon esp-icon">ESP</div>
+                    <span class="device-status">
+                        <span class="status-dot"></span>
+                        Ativo (simulado)
+                    </span>
+                </div>
+
+                <h3>ESP32</h3>
+                <p class="device-description">
+                    Microcontrolador responsável pelo processamento das informações
+                    e comunicação dos sensores.
+                </p>
+
+                <div class="device-information">
+                    <div>
+                        <span>Dispositivo</span>
+                        <strong>ESP32 30 pinos</strong>
+                    </div>
+
+                    <div>
+                        <span>Comunicação</span>
+                        <strong>Wi-Fi</strong>
+                    </div>
+
+                    <div>
+                        <span>Alimentação</span>
+                        <strong>USB</strong>
+                    </div>
+
+                    <div>
+                        <span>Função</span>
+                        <strong>Processamento</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="device-card">
+
+                <div class="device-header">
+                    <div class="device-icon dht-icon">DHT</div>
+                    <span class="device-status">
+                        <span class="status-dot"></span>
+                        Ativo (simulado)
+                    </span>
+                </div>
+
+                <h3>DHT22</h3>
+                <p class="device-description">
+                    Sensor responsável por realizar as medições de temperatura
+                    e umidade do ambiente.
+                </p>
+
+                <div class="device-information">
+                    <div>
+                        <span>Modelo</span>
+                        <strong>DHT22</strong>
+                    </div>
+
+                    <div>
+                        <span>Temperatura</span>
+                        <strong>-40 °C a 80 °C</strong>
+                    </div>
+
+                    <div>
+                        <span>Umidade</span>
+                        <strong>0% a 100%</strong>
+                    </div>
+
+                    <div>
+                        <span>Função</span>
+                        <strong>Medição ambiental</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section class="panel history-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Histórico de leituras</h2>
+                    <p>Últimas medições registradas pelos sensores.</p>
+                </div>
+
+                <span class="record-badge">DHT22</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Temperatura</th>
+                            <th>Umidade</th>
+                            <th>Dispositivo</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>15:00</td>
+                            <td>28,5 °C</td>
+                            <td>68%</td>
+                            <td>DHT22</td>
+                            <td><span class="status warning">Atenção</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>14:00</td>
+                            <td>27,9 °C</td>
+                            <td>66%</td>
+                            <td>DHT22</td>
+                            <td><span class="status warning">Atenção</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>13:00</td>
+                            <td>26,8 °C</td>
+                            <td>65%</td>
+                            <td>DHT22</td>
+                            <td><span class="status normal">Normal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>12:00</td>
+                            <td>25,7 °C</td>
+                            <td>63%</td>
+                            <td>DHT22</td>
+                            <td><span class="status normal">Normal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>11:00</td>
+                            <td>24,9 °C</td>
+                            <td>61%</td>
+                            <td>DHT22</td>
+                            <td><span class="status normal">Normal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES DO SISTEMA -->
+
+        <section class="panel system-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Funcionamento do monitoramento</h2>
+                    <p>Etapas de funcionamento do sistema COW TECH.</p>
+                </div>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div>
+                        <strong>Coleta de dados</strong>
+                        <p>O DHT22 realiza a leitura da temperatura e umidade do ambiente.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div>
+                        <strong>Processamento</strong>
+                        <p>O ESP32 recebe e processa as informações obtidas pelo sensor.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div>
+                        <strong>Monitoramento</strong>
+                        <p>Os dados são utilizados para acompanhar as condições ambientais.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div>
+                        <strong>Identificação de alertas</strong>
+                        <p>O sistema identifica condições que podem indicar desconforto térmico.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 COW TECH — Monitoramento inteligente para bovinos.</p>
+            <p>Interface demonstrativa. Integração física com ESP32 ainda não realizada.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
